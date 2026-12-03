@@ -2,6 +2,7 @@ const express = require('express')
 const morgan = require('morgan')
 
 const app = express()
+app.use(express.static('dist'))
 
 app.use(express.json())
 
@@ -37,10 +38,6 @@ let persons = [
     number: '39-23-6423122'
   }
 ]
-
-app.get('/', (request, response) => {
-  response.send('<h1>Phonebook backend</h1>')
-})
 
 app.get('/api/persons', (request, response) => {
   response.json(persons)
