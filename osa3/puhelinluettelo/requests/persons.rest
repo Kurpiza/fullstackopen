@@ -1,0 +1,40 @@
+### Hae kaikki henkilöt
+GET http://localhost:3001/api/persons
+
+### Hae yksittäinen henkilö
+GET http://localhost:3001/api/persons/1
+
+### Hae henkilö, jota ei ole olemassa
+GET http://localhost:3001/api/persons/999
+
+### Info
+GET http://localhost:3001/info
+
+### Lisää henkilö
+POST http://localhost:3001/api/persons
+Content-Type: application/json
+
+{
+  "name": "Matti Meikäläinen",
+  "number": "123456"
+}
+
+### Testaa sama nimi
+POST http://localhost:3001/api/persons
+Content-Type: application/json
+
+{
+  "name": "Arto Hellas",
+  "number": "123456"
+}
+
+### Testaa puuttuva numero
+POST http://localhost:3001/api/persons
+Content-Type: application/json
+
+{
+  "name": "Moi"
+}
+
+### Poista henkilö
+DELETE http://localhost:3001/api/persons/4
