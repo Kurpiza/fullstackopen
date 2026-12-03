@@ -144,7 +144,10 @@ const App = () => {
                 )
               )
             } else {
-              showNotification('Update failed', 'error')
+              showNotification(
+                error.response?.data?.error || 'Update failed',
+                'error'
+              )
             }
           })
       }
@@ -161,12 +164,20 @@ const App = () => {
       .create(personObject)
       .then(returnedPerson => {
         setPersons(current => current.concat(returnedPerson))
-        showNotification(`Added ${returnedPerson.name}`, 'success')
+
+        showNotification(
+          `Added ${returnedPerson.name}`,
+          'success'
+        )
+
         setNewName('')
         setNewNumber('')
       })
-      .catch(() => {
-        showNotification('Adding person failed', 'error')
+      .catch(error => {
+        showNotification(
+          error.response?.data?.error || 'Adding person failed',
+          'error'
+        )
       })
   }
 
@@ -181,7 +192,10 @@ const App = () => {
             current.filter(person => person.id !== id)
           )
 
-          showNotification(`Deleted ${person.name}`, 'success')
+          showNotification(
+            `Deleted ${person.name}`,
+            'success'
+          )
         })
         .catch(error => {
           if (error.response?.status === 404) {
